@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Microservices Demo</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        button { padding: 10px; margin: 5px; cursor: pointer; }
+        #result { margin-top: 20px; padding: 10px; border: 1px solid #ccc; background: #f9f9f9; }
+    </style>
+</head>
+<body>
+    <h1>Frontend -> Traefik (Port 80) -> Backend Local</h1>
+
+    <button onclick="callService('service-a')">Call Service A</button>
+    <button onclick="callService('service-b')">Call Service B</button>
+
+    <div id="result">Kết quả sẽ hiện ở đây...</div>
+
+    <script>
+        async function callService(serviceName) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerText = "Loading...";
+
+            try {
+                // SỬA Ở ĐÂY: Bỏ "http://localhost:80"
+                const response = await fetch(`/${serviceName}/`);
+                const data = await response.json();
+
+                resultDiv.innerHTML = `
+                    <strong>Service:</strong> ${serviceName}<br>
+                    <strong>Response:</strong> ${JSON.stringify(data)}
+                `;
+            } catch (error) {
+                resultDiv.innerText = "Lỗi: " + error.message;
+                console.error(error);
+            }
+        }
+    </script>
+</body>
+</html>
